@@ -56,10 +56,12 @@ data <- read_csv("toronto_neighbourhoods_STA130.csv", show_col_types = FALSE)
 
 **Key Variables:**
 
-- Q1: `median_household_income`, `pct_renters` (% of households that rent), `toronto_region`
-- Q2: `pct_renters_30plus_shelter` (% of renters spending 30%+ of income on housing), `median_monthly_rent`, `pct_subsidized_renters`, `median_household_income`, `low_income_pct`
-- Q3: `pct_older_housing` (% of homes built in 1980 or earlier), `pct_major_repairs`, `median_household_income`
-- Q4: `median_household_income`, `pct_transit_commuters`, `majority_highrise`
+**Key Variables:**
+
+- Q1: **Median household income**, **Renter share** (% of households that rent), **Region** (four Community Council areas)
+- Q2: **Renter cost burden** (% of renters spending 30%+ of income on housing), **Median monthly rent**, **Subsidized renters**, **Median household income**, **Low-income rate**
+- Q3: **Older housing** (% of homes built in 1980 or earlier), **Major repairs** (% of homes needing major repairs), **Median household income**
+- Q4: **Median household income**, **Transit commuters** (% of commuters using public transit), **Majority high-rise** (whether most homes are in buildings of 5+ storeys)
 
 **Data Wrangling:**
 
