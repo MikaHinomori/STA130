@@ -153,19 +153,19 @@ Across Toronto neighbourhoods, median household income and renter share show a n
 
 *Output variable:*
 
--   `pct_renters_30plus_shelter`: % of renter households spending 30%+ of income on shelter cost
+- **Renter cost burden**: % of renter households spending 30% or more of their income on shelter costs
 
-*Explanatory Variables:*
+*Explanatory variables:*
 
--   `median_monthly_rent`: median monthly rent including utilities (\$)
+- **Median monthly rent**: median monthly rent including utilities (\$)
 
--   `median_household_income`: median household income (\$)
+- **Median household income**: median annual household income (\$)
 
--   `pct_subsidized_renters`: % of renter households in subsidized housing
+- **Subsidized renters**: % of renter households living in subsidized housing
 
-*Other Variables:*
+*Other variable (colour):*
 
--   `low_income_pct`: % of residents classified as having low income according to the after-tax Low-income Measure
+- **Low-income rate**: % of residents with low income, based on the after-tax Low-Income Measure
 
 ## Q2: Visualization
 
