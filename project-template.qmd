@@ -243,9 +243,9 @@ bind_rows(eva_rent, eva_subsidy, eva_income) |>
 
 **Variables used:**
 
--   pct_older_housing : Percentage of occupied private dwellings built in 1980 or earlier
--   pct_major_repairs : Percentage of occupied private dwellings requiring major repairs
--   median_household_income : Median total annual household income in 2020
+- **Older housing** (explanatory): % of occupied private dwellings built in 1980 or earlier
+- **Major repairs** (response): % of occupied private dwellings needing major repairs
+- **Median household income** (colour): median total annual household income in 2020
 
 
 ## Q3: Visualization
@@ -300,19 +300,14 @@ Insights for Q3:
 
 **Variables used:**
 
-- `median_household_income`: Median annual household income (CAD). This is a numerical variable and an explanatory variable (X).
-
-- `pct_transit_commuters`: Percentage of commuters using public transit. This is a numerical variable and a response variable (Y).
-
-- `majority_highrise`: Whether over 50% of dwellings are in buildings with five or more storeys. This is a categorical variable (Yes/No).
-
-- `neighbourhood`: Name of the Toronto neighbourhood. This is a categorical variable and an identifier.
+- **Median household income** (explanatory): median annual household income (CAD)
+- **Transit commuters** (response): % of commuters who use public transit
+- **Majority high-rise** (grouping): whether more than 50% of homes are in buildings of 5 or more storeys (Yes/No)
 
 **New variables/groups defined:**
 
-- `highrise_group`: Converts Yes/No into clearer group labels.
-
-- `income_10k`: Household income divided by 10,000 for easier interpretation of regression slopes.
+- **High-rise group**: relabels Yes/No as "Majority high-rise" and "Other neighbourhoods" to make the plot and table clearer.
+- **Income (\$10,000s)**: median household income divided by 10,000, so slopes are easier to read.
 
 ```{r q4-data}
 q4_data <- toronto |> 
