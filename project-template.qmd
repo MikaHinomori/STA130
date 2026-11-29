@@ -56,8 +56,6 @@ data <- read_csv("toronto_neighbourhoods_STA130.csv", show_col_types = FALSE)
 
 **Key Variables:**
 
-**Key Variables:**
-
 - Q1: **Median household income**, **Renter share** (% of households that rent), **Region** (four Community Council areas)
 - Q2: **Renter cost burden** (% of renters spending 30%+ of income on housing), **Median monthly rent**, **Subsidized renters**, **Median household income**, **Low-income rate**
 - Q3: **Older housing** (% of homes built in 1980 or earlier), **Major repairs** (% of homes needing major repairs), **Median household income**
