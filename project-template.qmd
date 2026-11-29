@@ -77,16 +77,18 @@ data <- read_csv("toronto_neighbourhoods_STA130.csv", show_col_types = FALSE)
 
 **Variables used:**
 
--   **Explanatory (X):** `median_household_income` (annual, CAD; 2020 income).
--   **Response (Y):** `pct_renters` (percentage of private households that rent).
--   **Grouping:** `toronto_region` (four Community Council areas).
+- **Explanatory (X): Median household income**: median annual household income (CAD, 2020).
+- **Response (Y): Renter share**: % of private households that rent.
+- **Grouping: Region**: the four Toronto Community Council areas.
 
 **New variables/groups defined:**
 
--   `income_10k` = `median_household_income / 10000` (income measured in units of CAD \$10,000).
--   `renter_pct` is a shorter name for `pct_renters`; `region` is a shortened label from `toronto_region`.
--   **No new neighbourhood groups** are needed: the four regions already exist in the dataset.
--   **Method:** We compare neighbourhood scatterplots, fitted lines, Pearson correlations and regression slopes across the four regions. Only neighbourhoods with complete Q1 data are included.
+- **Income (\$10,000s)**: median household income divided by 10,000, so slopes are easier to read.
+- Region names are shortened in the plots. No new groups are needed, since the four regions already exist in the data.
+
+**Approach:**
+
+- Compare scatterplots, fitted lines, correlations and regression slopes across the four regions. Only neighbourhoods with complete data are included.
 
 ## Q1: Visualization
 
