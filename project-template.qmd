@@ -275,10 +275,14 @@ data |>
   ))|>
   group_by(percentage_old_dwelling) |>
   summarise(
-    "number of communities" = n(),
-    'mean percentage of major repairs(%)' = round(mean(pct_major_repairs),2)
+    "Number of communities" = n(),
+    'Mean percentage of major repairs(%)' = round(mean(pct_major_repairs),2)
   ) |>
-  kable(caption = "Comparison of percentages")
+  kable(caption = "Comparison of percentages"，
+  col.names = c(
+    "Percentage of older dwellings",
+    "Number of communities",
+    "Mean percentage of major repairs (%)))
 ```
 
 Insights for Q3:
