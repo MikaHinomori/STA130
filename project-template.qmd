@@ -447,7 +447,7 @@ Insights for Q4:
 **Future Directions:**
 
 - Standardize all datasets to a common year.
-- Use `pct_highrise` to better capture neighborhood housing structure.
+- Use the exact share of high-rise housing to better capture neighborhood housing structure.
 - Future research could link each dwelling’s age and repair condition with its household’s income.
 
 ## Key Findings
