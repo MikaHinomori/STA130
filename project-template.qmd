@@ -370,13 +370,13 @@ $$
 
 which:
 
-`[x]`: Median household income (in CAD $10,000),
+$x$: Median household income (in CAD $10,000),
 
-`[y]`: Observed percentage of public transit commuters,
+$y$: Observed percentage of public transit commuters,
 
-`[hat y_1]`: Predicted transit commuting percentage for majority high-rise neighborhoods,
+$\hat{y}_1$: Predicted transit commuting percentage for majority high-rise neighborhoods,
 
-`[hat y_2]`: Predicted transit commuting percentage for other neighborhood.
+$\hat{y}_2$: Predicted transit commuting percentage for other neighborhoods.
 :::
 
 ::::
