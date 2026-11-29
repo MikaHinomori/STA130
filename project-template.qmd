@@ -278,6 +278,9 @@ data |>
     "number of communities" = n(),
     'mean percentage of major repairs(%)' = round(mean(pct_major_repairs),2)
   ) |>
+rename(
+  "Percentage of older dwellings" = percentage_old_dwelling
+)|>
   kable(caption = "Comparison of percentages")
 ```
 
