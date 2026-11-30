@@ -433,7 +433,7 @@ Insights for Q4:
 
 - *Group differences:* Majority high-rise neighbourhoods tend to have lower median household incomes ($76k vs. $88k) and higher transit commuting rates (28.3% vs. 24.2%).
 
-- *Slope comparison:* For the same $10k income difference, the predicted transit commuting rate decreases by 2.37 percentage points in majority high-rise neighbourhoods, compared with 1.46 in other neighbourhoods, a difference of 0.91 percentage points.
+- *Slope comparison:* For a $10k increase in income, predicted transit commuting rates decrease by 2.37 percentage points in majority high-rise neighbourhoods and 1.46 in other neighbourhoods. This difference may be influenced by a few outliers in the blue group.
 
 \normalsize
 
@@ -456,7 +456,7 @@ Insights for Q4:
 - **Renting (Q1):** Lower-income neighbourhoods have more renters in all four regions.
 - **Housing costs (Q2):** Renter burden is driven primarily by neighborhood rents (53%), rather than household income (2%), and is lower where subsidized housing is more available.
 - **Housing condition (Q3):** Neighbourhoods with more older homes need more major repairs.
-- **Getting to work (Q4):** Higher-income Toronto neighbourhoods tend to have lower public transit commuting rates, with a steeper negative regression slope in majority high-rise neighbourhoods.
+- **Getting to work (Q4):** Higher-income Toronto neighbourhoods tend to have lower public transit commuting rates.
 
 ## Connection to Theme
 
