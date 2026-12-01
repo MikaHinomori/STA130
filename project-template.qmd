@@ -383,7 +383,7 @@ $$
 
 \scriptsize
 
-which:
+both lines are linear regression model, which:
 
 $x$: Median household income (in CAD $10,000),
 
