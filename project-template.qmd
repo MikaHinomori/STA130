@@ -103,7 +103,8 @@ ggplot(q1_data, aes(median_household_income / 10000, pct_renters)) +
   facet_wrap(~ region, ncol = 2) +
   labs(
     x = "Median household income (CAD, $10,000s)",
-    y = "Renter households (%)"
+    y = "Renter households (%)",
+    caption = "Each dot is a neighbourhood; lines are fitted separately by region."
   ) +
   theme_bw(base_size = 11)
 ```
@@ -233,7 +234,9 @@ bind_rows(eva_rent, eva_subsidy, eva_income) |>
 ## Question #3: Mingzhe Li - House age and repair need
 
 **Major question** How are percentages of older-housing and percentages of major-repair related across Toronto neighbourhoods, and how do these patterns vary with median household income?
+
 **Why it matters** This question helps identify where housing repair needs are concentrated across Toronto and whether these needs are greater in lower-income neighbourhoods. Understanding these patterns could help the city prioritize housing assessments and target repair support to communities with greater needs.
+
 **Link to our theme** This question examines how housing repair needs vary across Toronto neighbourhoods with different income levels and shares of older dwellings.
 
 ## Q3: Variables & Approach
@@ -241,11 +244,14 @@ bind_rows(eva_rent, eva_subsidy, eva_income) |>
 **Variables used:**
 
 - **Older housing** (explanatory) % of occupied private dwellings built in 1980 or earlier
+
 - **Major repairs** (response) % of occupied private dwellings needing major repairs
+
 - **Median household income** (colour) median total annual household income in 2020
 
 **New variables**
 - **Income**  median household income divided by 1000, for clearer visualisation.
+
 - **Older-housing category** Groups neighbourhoods by the percentage of dwellings built in 1980 or earlier, with 0–25%, 25–50%, 50–75%, and 75–100%.
 
 
@@ -261,7 +267,7 @@ income = median_household_income / 1000
   scale_colour_gradient(
     high = "#132B43",
     low = "#56B1F7") +
-  labs(x = "percentage of older housing(%)", y ="percentage of house require major repairs(%)", colour = "median household income(in $1000)" )
+  labs(x = "% of older housing", y ="% of house require major repairs", colour = "median household income(in $1000)" )
 
 ```
 
@@ -289,9 +295,9 @@ rename(
 
 **Insights for Q3**
 
--   In Toronto, neighbourhoods with higher percentages of older housing tend to have higher percentages of dwellings requiring major repairs. This suggests that areas with older housing may deserve greater attention when the city assesses housing maintenance needs.
+-  Neighbourhoods with higher percentages of older housing tend to have higher percentages of dwellings requiring major repairs. Areas with older housing may deserve greater attention when the city assesses housing maintenance needs.
 
--   Toronto neighbourhoods with lower median incomes tend to have higher major-repair percentages. This suggests that housing repair needs are unevenly distributed across the city and highlights the potential importance of targeted repair support in lower-income neighbourhoods.
+-  Lower median incomes tend to have higher major-repair percentages. Housing repair needs are unevenly distributed across the city and highlights importance of targeted repair support in lower-income neighbourhoods.
 
 
 ## Question #4: Jerry - Income and Public Transit Commuting
@@ -302,6 +308,14 @@ rename(
 
 **Link to our theme:** This explores how income influences daily commuting patterns in Toronto, adding a transportation dimension to the group’s theme on living conditions.
 
+
+## Question #4: Jerry - Income and Public Transit Commuting
+
+**Major question:** How does median household income relate to public transit commuting rates across Toronto neighbourhoods, and how does this relationship vary by majority high-rise status?
+
+**Why it matters:** This analysis can help the City of Toronto identify lower-income neighbourhoods where public transit commuting is more common and assess where additional transit services may be needed.
+
+**Link to our theme:** This explores how income influences daily commuting patterns in Toronto, adding a transportation dimension to the group’s theme on living conditions.
 
 ## Q4: Variables & Approach
 \small
