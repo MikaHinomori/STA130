@@ -293,8 +293,6 @@ rename(
   kable(caption = "Comparison of percentages")
 ```
 
-**Insights for Q3**
-
 \begingroup
 \small
 
