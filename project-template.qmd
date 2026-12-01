@@ -64,7 +64,7 @@ data <- read_csv("toronto_neighbourhoods_STA130.csv", show_col_types = FALSE)
 **Data Wrangling:**
 
 - Q1 and Q4: income shown in \$10,000s; shorter labels for regions and high-rise groups
-- Q2 and Q3: rent and income shown in \$1,000s
+- Q2: rent and income shown in \$1,000s
 
 ## Question #1: Jiayi Wu - Income and Renting
 
@@ -92,7 +92,7 @@ data <- read_csv("toronto_neighbourhoods_STA130.csv", show_col_types = FALSE)
 
 ## Q1: Visualization
 
-```{r q1-plot, fig.width=9, fig.height=4, out.width="93%", fig.cap="Each dot is a neighbourhood; lines are fitted separately by region."}
+```{r q1-plot, fig.width=9, fig.height=4, out.width="93%"}
 q1_data <- toronto |>
   mutate(region = str_remove(toronto_region, " Community Council")) |>
   drop_na(median_household_income, pct_renters, region)
@@ -245,18 +245,24 @@ bind_rows(eva_rent, eva_subsidy, eva_income) |>
 - **Major repairs** (response): % of occupied private dwellings needing major repairs
 - **Median household income** (colour): median total annual household income in 2020
 
+**New variables**
+- **Income**:  median household income divided by 10,000, for clearer visualisation.
+- **Percentage old deweilling**:using for groups communities into four categories based on their percentage of older housing, with 0–25%, 25–50%, 50–75%, and 75–100%.
+
 
 ## Q3: Visualization
 
-```{r q3-plot}
+```{r q3-plot, fig.cap = "Each point is a neighbourhood. y-axis: percentage of house require major repairs. Lighter points have lower median income.}
 data|>
-  ggplot(aes(y=pct_major_repairs, x=pct_older_housing, colour = median_household_income)) +
+mutate(
+income = median_household_income / 1000
+)|>  ggplot(aes(y=pct_major_repairs, x=pct_older_housing, colour = income)) +
   geom_point() +
   geom_smooth(method = "lm", se = FALSE)+
   scale_colour_gradient(
     high = "#132B43",
     low = "#56B1F7") +
-  labs(x = "percentage of older housing(%)", y ="percentage of house require major repairs(%)", colour = "median \n household income" )
+  labs(x = "percentage of older housing(%)", y ="percentage of house require major repairs(%)", colour = "median household income(in $1000)" )
 
 ```
 
@@ -282,11 +288,11 @@ rename(
   kable(caption = "Comparison of percentages")
 ```
 
-Insights for Q3:
+**Insights for Q3**
 
--   Toronto neighbourhoods with higher older-housing percentages tend to have higher major-repair percentages.
+-   In Toronto, neighbourhoods with higher percentages of older housing tend to have higher percentages of dwellings requiring major repairs. This suggests that areas with older housing may deserve greater attention when the city assesses housing maintenance needs.
 
--   Higher median income tend to coincide with lower major-repair percentages.
+-   Toronto neighbourhoods with lower median incomes tend to have higher major-repair percentages. This suggests that housing repair needs are unevenly distributed across the city and highlights the potential importance of targeted repair support in lower-income neighbourhoods.
 
 ## Question #4: Jerry - Income and Public Transit Commuting
 
@@ -438,11 +444,13 @@ Insights for Q4:
 
 ## Overall Limitations
 
-- All variables we used come from the 2021 Census (2020 for median household income), so they may not reflect current rents, incomes, or commuting patterns.
+**Data Limitations:**
+
+- Variables come from different years, so some may have changed since.
 - Q4: Neighbourhoods are divided into two groups based on whether more than 50% of their dwellings are in buildings with five or more storeys. This may hide differences between neighbourhoods with different proportions of high-rise housing. For example, a neighbourhood with 51% high-rise dwellings is placed in the same category as one with 95%.
 - Neighbourhood-level associations may not apply to individual dwellings or households.
 
-## Future Directions
+**Future Directions:**
 
 - Standardize all datasets to a common year.
 - Use the exact share of high-rise housing to better capture neighborhood housing structure.
