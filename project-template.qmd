@@ -171,7 +171,7 @@ Across Toronto neighbourhoods, median household income and renter share show a n
 
 ## Q2: Visualization
 
-```{r q2-plot, fig.width = 9, fig.height = 3.4, out.width = "100%", fig.cap = "Each point is a neighbourhood. y-axis: % of renters spending 30% or more of their income on shelter. Lighter points have more low-income residents."}
+```{r q2-plot, fig.width = 9, fig.height = 3.1, out.width = "100%", fig.cap = "Each point is a neighbourhood. The blue lines are fitted linear regression lines showing the average trend. y-axis: % of renters spending 30%+ of income on shelter. Lighter points have more low-income residents."}
 q2_rent <- toronto |>
   ggplot(aes(x = median_monthly_rent/1000, y = pct_renters_30plus_shelter,
              color = low_income_pct)) +
