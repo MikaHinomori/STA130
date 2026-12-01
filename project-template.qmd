@@ -64,7 +64,7 @@ data <- read_csv("toronto_neighbourhoods_STA130.csv", show_col_types = FALSE)
 **Data Wrangling:**
 
 - Q1 and Q4: income shown in \$10,000s; shorter labels for regions and high-rise groups
-- Q2: rent and income shown in \$1,000s
+- Q2 and Q3: rent and income shown in \$1,000s
 
 ## Question #1: Jiayi Wu - Income and Renting
 
