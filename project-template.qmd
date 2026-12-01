@@ -103,9 +103,7 @@ ggplot(q1_data, aes(median_household_income / 10000, pct_renters)) +
   facet_wrap(~ region, ncol = 2) +
   labs(
     x = "Median household income (CAD, $10,000s)",
-    y = "Renter households (%)",
-    caption = "Each dot is a neighbourhood; lines are fitted separately by region."
-  ) +
+    y = "Renter households (%)") +
   theme_bw(base_size = 11)
 ```
 
