@@ -70,7 +70,7 @@ data <- read_csv("toronto_neighbourhoods_STA130.csv", show_col_types = FALSE)
 
 **Research question:** Do Toronto neighbourhoods with lower median household incomes tend to have a higher percentage of renter households, and does this relationship differ across the city's four regions?
 
-- **Why it matters:** Neighbourhoods with higher percentages of renter households may have a larger proportion of residents vulnerable to rising rents and housing instability, which can affect their financial security and quality of life. Examining how renter percentages relate to household income across the four regions could help the City identify where affordable housing and tenant support may be most needed.
+- **Why it matters:** Neighbourhoods with higher percentages of renter households may have a larger proportion of residents vulnerable to rising rents and housing instability, which can affect their financial security and quality of life (City of Toronto, 2022). Examining how renter percentages relate to household income across the four regions could help the City identify where affordable housing and tenant support may be most needed.
 - **Links to our theme:** This question connects to the theme by exploring how household income relates to renting across Toronto's neighbourhoods. By comparing the four regions, we can see whether this relationship varies across the city.
 
 ## Q1: Variables & Approach
@@ -145,7 +145,7 @@ Across Toronto neighbourhoods, median household income and renter share show a n
 
 **Follow-up:** Is the link with rent stronger in neighbourhoods with more low-income residents?
 
-**Why it matters:** Housing is a large consumption for people living in Toronto. When it costs more than 30% of a household's income, renters may have less money left for food, transport, and other needs. Knowing which factor goes with a heavier burden shows where help for renters could matter most.
+**Why it matters:** Housing is a large consumption for people living in Toronto (Statistics Canada, 2023). When it costs more than 30% of a household's income, renters may have less money left for food, transport, and other needs (CMHC; Airgood-Obrycki et al., 2021). Knowing which factor goes with a heavier burden shows where help for renters could matter most.
 
 **Link to our theme:** This question connects to the housing part of our theme. It looks at how much renters in different neighbourhoods spend on housing, and compares rent, subsidized renters, and income.
 
