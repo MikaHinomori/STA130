@@ -92,7 +92,7 @@ data <- read_csv("toronto_neighbourhoods_STA130.csv", show_col_types = FALSE)
 
 ## Q1: Visualization
 
-```{r q1-plot, fig.width=9, fig.height=4, out.width="93%"}
+```{r q1-plot, fig.width=9, fig.height=4, out.width="93%", fig.cap="Each dot is a neighbourhood; lines are fitted separately by region."}
 q1_data <- toronto |>
   mutate(region = str_remove(toronto_region, " Community Council")) |>
   drop_na(median_household_income, pct_renters, region)
