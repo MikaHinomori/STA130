@@ -46,7 +46,7 @@ data <- read_csv("toronto_neighbourhoods_STA130.csv", show_col_types = FALSE)
 
 **Overall Theme:** How income relates to housing and commuting in Toronto's neighbourhoods.
 
-**Research Goal:** To see how neighbourhood income relates to renting, housing costs, housing condition, and transit use across Toronto, and whether these links differ between types of neighbourhoods.
+**Research Goal:** To see how neighbourhood income relates to renting, housing costs, housing condition, and transit use across Toronto, and whether these links differ between neighbourhoods.
 
 **Target Population:** All neighbourhoods in the city of Toronto in 2021.
 
