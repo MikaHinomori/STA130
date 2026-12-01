@@ -462,3 +462,10 @@ Insights for Q4:
 - **Housing condition (Q3):** Older neighbourhoods tend to need more major repairs, increasing costs and affecting living conditions.
 - **Getting to work (Q4):** Lower-income neighbourhoods have higher public transit commuting rates, highlighting the need for reliable transit.
 
+##  References
+
+- Airgood-Obrycki, W., Hermann, A., & Wedeen, S. (2021). *The Rent Eats First: Rental Housing Unaffordability in the US.* Harvard Joint Center for Housing Studies. https://www.jchs.harvard.edu/research-areas/working-papers/rent-eats-first-rental-housing-unaffordability-us
+- Canada Mortgage and Housing Corporation (CMHC). *About Affordable Housing in Canada.* https://www.cmhc-schl.gc.ca/professionals/industry-innovation-and-leadership/industry-expertise/affordable-housing/about-affordable-housing/affordable-housing-in-canada
+- City of Toronto (2022). *2021 Census: Housing and Indigenous Peoples* (Backgrounder). https://www.toronto.ca/wp-content/uploads/2022/09/8e3a-CityPlanning-2021-Census-Backgrounder-Housing-Indigenous-Peoples.pdf
+- City of Toronto Open Data. *Neighbourhood Profiles* (2021 Census), via the STA130 Fall 2026 course dataset.
+- Statistics Canada (2023). *Survey of Household Spending, 2021.* The Daily. https://www150.statcan.gc.ca/n1/daily-quotidien/231018/dq231018a-eng.htm
