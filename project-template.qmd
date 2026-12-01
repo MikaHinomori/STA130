@@ -1,6 +1,6 @@
 ---
 title: "How income relates to housing and commuting in Toronto's neighbourhoods"
-author: "Jerry Jiang  | Mingzhe Li | Yuk Shing Pang | Jiayi Wu | Group 202-A"
+author: "Jerry Jiang  | Mingzhe Li | Yuk Shing Pang | Jiayi Wu | Group TUT0202-A"
 date: today
 format:
   beamer:
