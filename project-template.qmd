@@ -438,13 +438,11 @@ Insights for Q4:
 
 ## Overall Limitations
 
-**Data Limitations:**
-
 - Variables come from different years, so some may have changed since.
 - Q4: Neighbourhoods are divided into two groups based on whether more than 50% of their dwellings are in buildings with five or more storeys. This may hide differences between neighbourhoods with different proportions of high-rise housing. For example, a neighbourhood with 51% high-rise dwellings is placed in the same category as one with 95%.
 - Neighbourhood-level associations may not apply to individual dwellings or households.
 
-**Future Directions:**
+## Future Directions
 
 - Standardize all datasets to a common year.
 - Use the exact share of high-rise housing to better capture neighborhood housing structure.
