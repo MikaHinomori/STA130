@@ -233,21 +233,21 @@ bind_rows(eva_rent, eva_subsidy, eva_income) |>
 
 ## Question #3: Mingzhe Li - House age and repair need
 
-**Major question:** How are percentages of older-housing and percentages of major-repair related across Toronto neighbourhoods, and how do these patterns vary with median household income?
+**Major question** How are percentages of older-housing and percentages of major-repair related across Toronto neighbourhoods, and how do these patterns vary with median household income?
 **Why it matters** This question helps identify where housing repair needs are concentrated across Toronto and whether these needs are greater in lower-income neighbourhoods. Understanding these patterns could help the city prioritize housing assessments and target repair support to communities with greater needs.
-**Link to our theme:** This question examines how housing repair needs vary across Toronto neighbourhoods with different income levels and shares of older dwellings.
+**Link to our theme** This question examines how housing repair needs vary across Toronto neighbourhoods with different income levels and shares of older dwellings.
 
 ## Q3: Variables & Approach
 
 **Variables used:**
 
-- **Older housing** (explanatory): % of occupied private dwellings built in 1980 or earlier
-- **Major repairs** (response): % of occupied private dwellings needing major repairs
-- **Median household income** (colour): median total annual household income in 2020
+- **Older housing** (explanatory) % of occupied private dwellings built in 1980 or earlier
+- **Major repairs** (response) % of occupied private dwellings needing major repairs
+- **Median household income** (colour) median total annual household income in 2020
 
 **New variables**
-- **Income**:  median household income divided by 10,000, for clearer visualisation.
-- **Percentage old deweilling**:using for groups communities into four categories based on their percentage of older housing, with 0–25%, 25–50%, 50–75%, and 75–100%.
+- **Income**  median household income divided by 1000, for clearer visualisation.
+- **Older-housing category** Groups neighbourhoods by the percentage of dwellings built in 1980 or earlier, with 0–25%, 25–50%, 50–75%, and 75–100%.
 
 
 ## Q3: Visualization
@@ -283,7 +283,7 @@ data |>
     'Mean percentage of major repairs(%)' = round(mean(pct_major_repairs),2)
   ) |>
 rename(
-  "Percentage of older dwellings" = percentage_old_dwelling
+  "Older dwellings(%)" = percentage_old_dwelling
 )|>
   kable(caption = "Comparison of percentages")
 ```
