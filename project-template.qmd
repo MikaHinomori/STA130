@@ -255,7 +255,7 @@ bind_rows(eva_rent, eva_subsidy, eva_income) |>
 
 ## Q3: Visualization
 
-```{r q3-plot, fig.width=9, fig.height=4, fig.cap = "Each point is a neighbourhood. y-axis: percentage of house require major repairs. Lighter points have lower median income."}
+```{r q3-plot, fig.width=9, fig.height=4, fig.cap = "Each point is a neighbourhood. The line in graph indicate the regression line. y-axis: percentage of house require major repairs. Lighter points have lower median income."}
 data|>
 mutate(
 income = median_household_income / 1000
