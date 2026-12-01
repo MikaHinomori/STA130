@@ -303,14 +303,6 @@ rename(
 **Link to our theme:** This explores how income influences daily commuting patterns in Toronto, adding a transportation dimension to the group’s theme on living conditions.
 
 
-## Question #4: Jerry - Income and Public Transit Commuting
-
-**Major question:** How does median household income relate to public transit commuting rates across Toronto neighbourhoods, and how does this relationship vary by majority high-rise status?
-
-**Why it matters:** This analysis can help the City of Toronto identify lower-income neighbourhoods where public transit commuting is more common and assess where additional transit services may be needed.
-
-**Link to our theme:** This explores how income influences daily commuting patterns in Toronto, adding a transportation dimension to the group’s theme on living conditions.
-
 ## Q4: Variables & Approach
 \small
 
