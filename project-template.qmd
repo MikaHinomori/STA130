@@ -1,7 +1,6 @@
 ---
-title: "..."
-subtitle: "Project subtitle (if applicable)"
-author: "Jerry Jiang  | Mingzhe Li | Yuk Shing Pang | Jiayi Wu | Group 202-A"
+title: "How income relates to housing and commuting in Toronto's neighbourhoods"
+author: "Jerry Jiang  | Mingzhe Li | Yuk Shing Pang | Jiayi Wu | Group TUT0202-A"
 date: today
 format:
   beamer:
@@ -40,49 +39,56 @@ out.width = "80%"
 ```{r load-data, echo=FALSE}
 ### Read in data
 toronto <- read_csv("toronto_neighbourhoods_STA130.csv", show_col_types = FALSE)
+data <- read_csv("toronto_neighbourhoods_STA130.csv", show_col_types = FALSE)
 ```
 
 ## Introduction
 
-**Overall Theme:** \[State your unifying theme\]
+**Overall Theme:** How income relates to housing and commuting in Toronto's neighbourhoods.
 
-**Research Goal:** \[What are you investigating?\]
+**Research Goal:** To see how neighbourhood income relates to renting, housing costs, housing condition, and transit use across Toronto, and whether these links differ between neighbourhoods.
 
-**Target Population:** \[Who/what is being studied?\]
+**Target Population:** All neighbourhoods in the city of Toronto in 2021.
 
-**Audience:** \[Who is this for?\]
+**Audience:** Residents choosing where to live, City of Toronto Open Data Partners.
 
 ## Data Summary
 
 **Key Variables:**
 
-- Variable 1: \[Description\]
-- Variable 2: \[Description\]
+- Q1: **Median household income**, **Renter share** (% of households that rent), **Region** (four Community Council areas)
+- Q2: **Renter cost burden** (% of renters spending 30%+ of income on housing), **Median monthly rent**, **Subsidized renters**, **Median household income**, **Low-income rate**
+- Q3: **Older housing** (% of homes built in 1980 or earlier), **Major repairs** (% of homes needing major repairs), **Median household income**
+- Q4: **Median household income**, **Transit commuters** (% of commuters using public transit), **Majority high-rise** (whether most homes are in buildings of 5+ storeys)
 
 **Data Wrangling:**
 
-- \[Any transformations, new variables created\]
+- Q1 and Q4: income shown in \$10,000s; shorter labels for regions and high-rise groups
+- Q2: rent and income shown in \$1,000s
 
 ## Question #1: Jiayi Wu - Income and Renting
 
 **Research question:** Do Toronto neighbourhoods with lower median household incomes tend to have a higher percentage of renter households, and does this relationship differ across the city's four regions?
 
 - **Why it matters:** Household incomes and renting patterns vary across Toronto. Looking at the relationship in each region could help the City understand differences that a city-wide figure might hide.
+- **Links to our theme:** This question connects to the theme by exploring how household income relates to renting across Toronto's neighbourhoods. By comparing the four regions, we can see whether this relationship varies across the city.
 
 ## Q1: Variables & Approach
 
 **Variables used:**
 
--   **Explanatory (X):** `median_household_income` (annual, CAD; 2020 income).
--   **Response (Y):** `pct_renters` (percentage of private households that rent).
--   **Grouping:** `toronto_region` (four Community Council areas).
+- **Explanatory (X): Median household income**: median annual household income (CAD, 2020).
+- **Response (Y): Renter share**: % of private households that rent.
+- **Grouping: Region**: the four Toronto Community Council areas.
 
 **New variables/groups defined:**
 
--   `income_10k` = `median_household_income / 10000` (income measured in units of CAD \$10,000).
--   `renter_pct` is a shorter name for `pct_renters`; `region` is a shortened label from `toronto_region`.
--   **No new neighbourhood groups** are needed: the four regions already exist in the dataset.
--   **Method:** We compare neighbourhood scatterplots, fitted lines, Pearson correlations and regression slopes across the four regions. Only neighbourhoods with complete Q1 data are included.
+- **Income (\$10,000s)**: median household income divided by 10,000, so slopes are easier to read.
+- Region names are shortened in the plots. No new groups are needed, since the four regions already exist in the data.
+
+**Approach:**
+
+- Compare scatterplots, fitted lines, correlations and regression slopes across the four regions. Only neighbourhoods with complete data are included.
 
 ## Q1: Visualization
 
@@ -129,11 +135,11 @@ q1_stats |>
                caption = "Income and renter share by region")
 ```
 
-Insights for Q1
+**Insights for Q1**
 
-Across `r nrow(q1_data)` Toronto neighbourhoods with complete data, the correlation between median household income and renter share is `r sprintf("%+.2f", q1_city_r)`, indicating a `r if (q1_city_r < 0) "negative" else if (q1_city_r > 0) "positive" else "zero"` linear association. Looking at each region separately, `r sum(q1_stats$r < 0)` of the four regions show negative correlations. The estimated slopes range from `r sprintf("%+.1f", min(q1_stats$slope))` to `r sprintf("%+.1f", max(q1_stats$slope))` percentage points in renter share for every \$10,000 increase in median household income. The largest slope in absolute terms is in `r q1_stats$region[which.max(abs(q1_stats$slope))]` (`r sprintf("%+.1f", q1_stats$slope[which.max(abs(q1_stats$slope))])` percentage points per \$10,000). These regional patterns offer the City a more detailed picture than a single city-wide figure, although differences in slopes have not been formally tested.
+Across Toronto neighbourhoods, median household income and renter share show a negative correlation. This pattern appears across all four regions, although the regression slopes differ, suggesting that the relationship is stronger in some regions than others. These findings highlight regional differences in how income relates to renting across Toronto.
 
-## Question #2: Yuk Shing Pang
+## Question #2: Yuk Shing Pang - Rent and Housing Cost Burden
 
 **Major question:** Are higher rent, household income, or lower share of subsidized renters associated with more renters spending 30% or more of their income in housing in the neighborhoods of Toronto.
 
@@ -149,25 +155,19 @@ Across `r nrow(q1_data)` Toronto neighbourhoods with complete data, the correlat
 
 *Output variable:*
 
--   `pct_renters_30plus_shelter`: % of renter households spending 30%+ of income on shelter cost
+- **Renter cost burden**: % of renter households spending 30% or more of their income on shelter costs
 
-*Explanatory Variables:*
+*Explanatory variables:*
 
--   `median_monthly_rent`: median monthly rent including utilities (\$)
+- **Median monthly rent**: median monthly rent including utilities (\$)
 
--   `median_household_income`: median household income (\$)
+- **Median household income**: median annual household income (\$)
 
--   `pct_subsidized_renters`: % of renter households in subsidized housing
+- **Subsidized renters**: % of renter households living in subsidized housing
 
-*Other Variables:*
+*Other variable (colour):*
 
--   `low_income_pct`: % of residents classified as having low income according to the after-tax Low-income Measure
-
-**Approach:**
-
--   Plot the response against each explanatory variable with a fitted line.
-
--   Use R squared to rank them by how much variation each explains alone.
+- **Low-income rate**: % of residents with low income, based on the after-tax Low-Income Measure
 
 ## Q2: Visualization
 
@@ -205,7 +205,6 @@ plot_grid(q2_rent, plot_grid(q2_subsidy, q2_income, ncol = 1), ncol = 2)
 ## Q2: Summary Table
 
 ```{r}
-library(broom)
 model_rent    <- lm(pct_renters_30plus_shelter ~ median_monthly_rent, data = toronto)
 model_subsidy <- lm(pct_renters_30plus_shelter ~ pct_subsidized_renters, data = toronto)
 model_income  <- lm(pct_renters_30plus_shelter ~ median_household_income, data = toronto)
@@ -230,37 +229,92 @@ bind_rows(eva_rent, eva_subsidy, eva_income) |>
 -   The subsidized renters model explains 36% of the variation. It also shows that areas with more subsidized renters tend to have fewer rent-burdened households.
 -   The income model explains almost nothing, but where rent is high, areas with more low-income residents (lighter points in the rent plot) are the most burdened.
 
-## Question #3: \[Name - Question Statement\]
+
+
+## Question #3: Mingzhe Li - House age and repair need
+
+**Major question:** How are percentages of older-housing and percentages of major-repair related across Toronto neighbourhoods, and how do these patterns vary with median household income?
+
+**Link to our theme:** This question examines how housing repair needs vary across Toronto neighbourhoods with different income levels and shares of older dwellings.
 
 ## Q3: Variables & Approach
 
+**Variables used:**
+
+- **Older housing** (explanatory): % of occupied private dwellings built in 1980 or earlier
+- **Major repairs** (response): % of occupied private dwellings needing major repairs
+- **Median household income** (colour): median total annual household income in 2020
+
+**New variables**
+- **Income**:  median household income divided by 10,000, for clearer visualisation.
+- **Percentage old deweilling**:using for groups communities into four categories based on their percentage of older housing, with 0–25%, 25–50%, 50–75%, and 75–100%.
+
+
 ## Q3: Visualization
+
+```{r q3-plot, fig.cap = "Each point is a neighbourhood. y-axis: percentage of house require major repairs. Lighter points have lower median income.}
+data|>
+mutate(
+income = median_household_income / 1000
+)|>  ggplot(aes(y=pct_major_repairs, x=pct_older_housing, colour = income)) +
+  geom_point() +
+  geom_smooth(method = "lm", se = FALSE)+
+  scale_colour_gradient(
+    high = "#132B43",
+    low = "#56B1F7") +
+  labs(x = "percentage of older housing(%)", y ="percentage of house require major repairs(%)", colour = "median household income(in $1000)" )
+
+```
 
 ## Q3: Summary Table
 
-## Question #4: \[Jerry - Income and Public Transit Commuting\]
+```{r q3-table}
+
+data |>
+  mutate(percentage_old_dwelling = case_when(
+    pct_older_housing <=25 ~"0%~25%",
+    pct_older_housing <= 50 ~"25%~50%",
+    pct_older_housing <=75 ~"50%~75%",
+    TRUE ~ "75%~100%"
+  ))|>
+  group_by(percentage_old_dwelling) |>
+  summarise(
+    "Number of communities" = n(),
+    'Mean percentage of major repairs(%)' = round(mean(pct_major_repairs),2)
+  ) |>
+rename(
+  "Percentage of older dwellings" = percentage_old_dwelling
+)|>
+  kable(caption = "Comparison of percentages")
+```
+
+**Insights for Q3**
+
+-   In Toronto, neighbourhoods with higher percentages of older housing tend to have higher percentages of dwellings requiring major repairs. This suggests that areas with older housing may deserve greater attention when the city assesses housing maintenance needs.
+
+-   Toronto neighbourhoods with lower median incomes tend to have higher major-repair percentages. This suggests that housing repair needs are unevenly distributed across the city and highlights the potential importance of targeted repair support in lower-income neighbourhoods.
+
+## Question #4: Jerry - Income and Public Transit Commuting
 
 **Major question:** How does median household income relate to public transit commuting rates across Toronto neighbourhoods, and how does this relationship vary by majority high-rise status?
 
-**Why it matters:** 
+**Why it matters:** This analysis can help the City of Toronto identify lower-income neighbourhoods where public transit commuting is more common and assess where additional transit services may be needed.
 
-**Link to our theme:** 
+**Link to our theme:** This explores how income influences daily commuting patterns in Toronto, adding a transportation dimension to the group’s theme on living conditions.
 
 ## Q4: Variables & Approach
+\small
+
 **Variables used:**
-- [median_household_income]: Median annual household income (CAD). This is a numerical variable and an explanatory variable (X).
 
-- [pct_transit_commuters]: Percentage of commuters using public transit. This is a numerical variable and a response variable (Y).
-
-- [majority_highrise]: Whether over 50% of dwellings are in buildings with five or more storeys. This is a categorical variable (Yes/No).
-
-- [neighbourhood]: Name of the Toronto neighbourhood. This is a categorical variable and an identifier.
+- **Median household income** (explanatory): median annual household income (CAD)
+- **Transit commuters** (response): % of commuters who use public transit
+- **Majority high-rise** (grouping): whether more than 50% of homes are in buildings of 5 or more storeys (Yes/No)
 
 **New variables/groups defined:**
 
-- [highrise_group]: Converts Yes/No into clearer group labels.
-
-- [income_10k]: Household income divided by 10,000 for easier interpretation of regression slopes.
+- **High-rise group**: relabels Yes/No as "Majority high-rise" and "Other neighbourhoods" to make the plot and table clearer.
+- **Income (\$10,000s)**: median household income divided by 10,000, so slopes are easier to read.
 
 ```{r q4-data}
 q4_data <- toronto |> 
@@ -276,11 +330,14 @@ q4_data <- toronto |>
   )
 ```
 
+\normalsize
+
 ## Q4: Visualization
+
 :::: {.columns}
 
-::: {.column width="62%"}
-```{r q4-plot, fig.width=6, fig.height=3, out.width="100%"}
+::: {.column width="64%"}
+```{r q4-plot, fig.width=6.2, fig.height=3.4, out.width="100%", fig.cap="Household income and public transit commuting"}
 ggplot(q4_data, 
        aes(x = median_household_income,
            y = pct_transit_commuters,
@@ -288,36 +345,54 @@ ggplot(q4_data,
   geom_point(alpha = 0.65) +
   geom_smooth(method = "lm", se = FALSE) +
   labs(
-    title = "Household income and public transit commuting",
     subtitle = "Toronto neighbourhoods grouped by majority high-rise status",
     x = "Median household income (CAD)",
     y = "Public transit commuters (%)",
     color = "Neighbourhood type") +
-   
+
   scale_x_continuous(labels = scales::label_dollar(scale = 0.001, 
                                                    suffix = "k")) +
   theme(legend.position = "bottom")
 ```
 :::
 
-::: {.column width="38%"}
-**Majority high-rise:**  
+::: {.column width="36%"}
+
+\small
+
+**Majority high-rise:**
+
 $$
 \hat{y_1} = 47.66 - 2.37x
 $$
 
-**Other neighborhoods:**  
+**Other neighborhoods:**
+
 $$
 \hat{y_2} = 37.99 - 1.46x
-$$  
+$$
+
+\scriptsize
+
+which:
+
+$x$: Median household income (in CAD $10,000),
+
+$y$: Observed percentage of public transit commuters,
+
+$\hat{y}_1$: Predicted transit commuting percentage for majority high-rise neighborhoods,
+
+$\hat{y}_2$: Predicted transit commuting percentage for other neighborhoods.
 :::
+
 ::::
+
+\footnotesize
 
 **How to interpret data:** Each dots represents one data. The fitted line show the relationship between household income and transit commuting within each housing group.
 
-**How to write the linear regression line:** We need the tibble contains both intercept and slope for highrise and other neighborhoods model.
 
-```{r q4-tibble}
+```{r q4-tibble, include=FALSE}
 model_major_highrise <- lm(
   pct_transit_commuters ~ income_10k,
   data = filter(q4_data, majority_highrise == "Yes")
@@ -334,26 +409,13 @@ tibble(
 )
 ```
 
-Now, we can conclude the equations.  
-**Majority high-rise:**  
-$$
-\hat{y_1} = 47.66 - 2.37x
-$$
-
-**Other neighborhoods:**  
-$$
-\hat{y_2} = 37.99 - 1.46x
-$$  
-which:\[x\]:Median household income (in CAD \$10,000),\
-\[y\]:Observed percentage of public transit commuters,\
-\[hat y_1\]:Predicted transit commuting percentage for majority high-rise neighborhoods,\
-\[hat y_2\]:Predicted transit commuting percentage for other neighborhood.
+\normalsize
 
 ## Q4: Summary Table
 
 ```{r q4-table}
-q4_summary <- q4_data |> 
-  group_by(highrise_group) |> 
+q4_summary <- q4_data |>
+  group_by(highrise_group) |>
   summarize(
     n = n(),
     `Median Income (CAD)` = scales::dollar(
@@ -362,52 +424,49 @@ q4_summary <- q4_data |>
     `Median Transit (%)` = median(pct_transit_commuters),
   )
 
-q4_summary |> 
-kable(caption = "Comparison of highrise status",
-      align = "lccc")
+q4_summary |>
+  rename(`Neighbourhood Type` = highrise_group) |>
+  kable(caption = "Comparison of highrise status",
+        align = "lccc")
 ```
 
+\footnotesize
+
 Insights for Q4:  
+
 - *Negative association:* Both regression lines have negative slopes, showing that higher-income neighbourhoods tend to have lower public transit commuting rates.
 
 - *Group differences:* Majority high-rise neighbourhoods tend to have lower median household incomes ($76k vs. $88k) and higher transit commuting rates (28.3% vs. 24.2%).
 
-- *Slope comparison:* For the same $10k income difference, the predicted transit commuting rate decreases by 2.37 percentage points in majority high-rise neighbourhoods, compared with 1.46 in other neighbourhoods, a difference of 0.91 percentage points.
+- *Slope comparison:* For a $10k increase in income, predicted transit commuting rates decrease by 2.37 percentage points in majority high-rise neighbourhoods and 1.46 in other neighbourhoods. This difference may be influenced by a few outliers in the blue group.
 
-**Q4 limitations**
-- Neighborhoods are divided into only two groups based on if this building is higher than 5 floors. This may hide differences between neighborhoods with different proportions of high-rise housing. For example, a 51% highrise rate neighborhood is in the same category with a 95% highrise rate neighborhood.
+\normalsize
 
 ## Overall Limitations
 
-It is optional to include this as a stand-alone section at the end, you could also choose to discuss this at the end of each research question
-
 **Data Limitations:**
 
-- \[Limitation 1\]
-- \[Limitation 2\]
+- Variables come from different years, so some may have changed since.
+- Q4: Neighbourhoods are divided into two groups based on whether more than 50% of their dwellings are in buildings with five or more storeys. This may hide differences between neighbourhoods with different proportions of high-rise housing. For example, a neighbourhood with 51% high-rise dwellings is placed in the same category as one with 95%.
+- Neighbourhood-level associations may not apply to individual dwellings or households.
 
 **Future Directions:**
 
-- \[How these could be addressed\]
+- Standardize all datasets to a common year.
+- Use the exact share of high-rise housing to better capture neighborhood housing structure.
+- Future research could link each dwelling’s age and repair condition with its household’s income.
 
-## Overall Conclusion
+## Key Findings
 
-**Key Findings:**
+- **Renting (Q1):** Lower-income neighbourhoods have more renters in all four regions.
+- **Housing costs (Q2):** Renter burden is driven primarily by neighborhood rents (53%), rather than household income (2%), and is lower where subsidized housing is more available.
+- **Housing condition (Q3):** Neighbourhoods with more older homes need more major repairs.
+- **Getting to work (Q4):** Higher-income Toronto neighbourhoods tend to have lower public transit commuting rates.
 
-- \[Finding 1 related to theme\]
-- \[Finding 2 related to theme\]
-- \[Finding 3 related to theme\]
+## Connection to Theme
 
-**Connection to Theme:**
+- **Renting (Q1):** Lower-income neighbourhoods tend to have more renters across Toronto. This supports our theme by highlighting the relationship between income and housing, as well as regional differences in renting patterns.
+- **Housing costs (Q2):** Although income is an important determinant of living quality, our findings suggest that choosing a neighborhood with lower median rent can reduce renter burden and improve overall quality of life.
+- **Housing condition (Q3):** Neighbourhoods with older housing tend to require more major repairs, potentially increasing residents’ expenses and compromising their living conditions. This suggests that housing quality is shaped not only by income but also by housing age.
+- **Getting to work (Q4):** Lower-income neighbourhoods tend to have higher public transit commuting rates, highlighting the importance of reliable public transit in Toronto’s lower-income communities.
 
-\[How findings relate back to unifying theme\]
-
-## References & Acknowledgements (if applicable)
-
-**References:**
-
-- \[Citation 1, if applicable\]
-
-**Acknowledgements:**
-
-- \[Any acknowledgements, if applicable\]
