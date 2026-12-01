@@ -257,7 +257,7 @@ bind_rows(eva_rent, eva_subsidy, eva_income) |>
 
 ## Q3: Visualization
 
-```{r q3-plot, fig.cap = "Each point is a neighbourhood. y-axis: percentage of house require major repairs. Lighter points have lower median income."}
+```{r q3-plot, fig.width=9, fig.height=4, fig.cap = "Each point is a neighbourhood. y-axis: percentage of house require major repairs. Lighter points have lower median income."}
 data|>
 mutate(
 income = median_household_income / 1000
@@ -295,10 +295,14 @@ rename(
 
 **Insights for Q3**
 
+\begingroup
+\small
+
 -  Neighbourhoods with higher percentages of older housing tend to have higher percentages of dwellings requiring major repairs. Areas with older housing may deserve greater attention when the city assesses housing maintenance needs.
 
 -  Lower median incomes tend to have higher major-repair percentages. Housing repair needs are unevenly distributed across the city and highlights importance of targeted repair support in lower-income neighbourhoods.
 
+\endgroup
 
 ## Question #4: Jerry - Income and Public Transit Commuting
 
